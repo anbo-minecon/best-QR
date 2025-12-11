@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>QR Generator - Generador de Códigos QR</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔶 QR GENERATOR</h1>
+      <p class="subtitle">Crea códigos QR profesionales en segundos</p>
+    </header>
+
+    <div class="main-grid">
+      <!-- Panel de configuración -->
+      <div class="card">
+        <h2 class="card-title">⚙️ Configuración</h2>
+        
+        <div class="form-group">
+          <label for="apiProvider">Proveedor de API</label>
+          <select id="apiProvider">
+            <option value="qrserver">QR Server API (Recomendado)</option>
+            <option value="google">Google Charts API</option>
+          </select>
+          <span class="api-badge" id="apiBadge">QR Server</span>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Tipo de QR</label>
+          <select id="type">
+            <option value="url">🔗 URL / Enlace</option>
+            <option value="text">📝 Texto libre</option>
+            <option value="vcard">👤 vCard (Contacto)</option>
+            <option value="email">📧 Email</option>
+            <option value="tel">📱 Teléfono</option>
+            <option value="wifi">📶 Wi-Fi</option>
+          </select>
+        </div>
+
+        <div id="fields"></div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="size">Tamaño (px)</label>
+            <input id="size" type="number" value="500" min="100" max="1000" step="50" />
+          </div>
+          <div class="form-group">
+            <label for="eclevel">Corrección de errores</label>
+            <select id="eclevel">
+              <option value="L">L - Baja (7%)</option>
+              <option value="M" selected>M - Media (15%)</option>
+              <option value="Q">Q - Alta (25%)</option>
+              <option value="H">H - Muy Alta (30%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="fg">Color QR</label>
+            <input id="fg" type="color" value="#000000">
+          </div>
+          <div class="form-group">
+            <label for="bg">Color fondo</label>
+            <input id="bg" type="color" value="#ffffff">
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button id="generateBtn" class="btn-primary">✨ Generar QR</button>
+        </div>
+
+        <div class="btn-group">
+          <button id="downloadBtn" class="btn-secondary">⬇️ Descargar PNG</button>
+          <button id="copyText" class="btn-secondary">📋 Copiar Texto</button>
+          <button id="copyLink" class="btn-secondary">🔗 Copiar Link</button>
+        </div>
+
+        <p class="hint">💡 Las APIs generan QR instantáneamente. Puedes copiar el enlace directo o descargar la imagen.</p>
+      </div>
+
+      <!-- Panel de vista previa -->
+      <div class="card">
+        <h2 class="card-title">👁️ Vista Previa</h2>
+        
+        <div class="preview-container">
+          <div class="preview-box">
+            <div class="preview-header">
+              <div class="preview-type" id="metaType">Tipo: URL</div>
+            </div>
+            
+            <div id="preview">
+              <div style="padding:20px;color:#999;text-align:center;">
+                Configura y genera tu código QR
+              </div>
+            </div>
+
+            <div class="preview-info">
+              <div id="payloadPreview">Esperando datos...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      🔶 QR Generator • Powered by QR Server API & Google Charts API
+    </footer>
+  </div>
+
+  <script src="js/scritp.js"></script>
+</body>
+</html>
